@@ -1,5 +1,8 @@
 # Fable Advisor
 
+> **An Attention Heads Open-Source Build**  
+> Free to clone and run locally. For the engineering write-ups, agent ergonomics benchmarks, and new open-source skills, visit **[attentionheads.ai/s/agent-skills](https://www.attentionheads.ai/s/agent-skills?utm_source=github&utm_medium=readme&utm_campaign=fable-advisor)**.
+
 Claude Code lets every subagent run on a different model — and lets the session itself run on a different model than its subagents. This plugin exploits that with the **architect pattern**: your session — on whichever model you think is best — acts as the architect. It owns requirements, decomposition, specs, and verification, decides which implementation to hand to which lane, and gets a clean-context **Fable 5.2** review of the finished work before calling anything done:
 
 | Lane | Model · default effort | Invocation | Route here when |
