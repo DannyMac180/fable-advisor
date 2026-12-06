@@ -88,6 +88,23 @@ Failed or unmerged worktrees, and leftovers from earlier runs, are listed and re
 
 Workers run in the background and can't ask for permission. Allow each spec's verification command, `git add` and `git commit` (`/build` offers to add them to `.claude/settings.local.json`), or those specs come back `blocked`. Workflows only run when you invoke `/build` or ask for one; otherwise the architect sends parallel implementer calls.
 
+### Smithers workflow
+
+This repo also ships a durable Smithers workflow that turns a work request into the Fable Advisor routing packet: intake, CLI preflight, lane decision, five-part implementer spec, advisor prompt, and verification contract.
+
+```bash
+bunx smithers-orchestrator workflow run fable-advisor \
+  --input '{
+    "prompt":"Add rate limiting to our public API",
+    "risk":"correctness-critical",
+    "files":["src/api/**"],
+    "interfaces":"Do not change public response bodies.",
+    "verification":"npm test && npm run lint"
+  }'
+```
+
+The workflow is orchestration-only by design: it does not silently edit code or substitute unavailable lanes. If `grok`, `codex`, or `claude` are missing from the shell, the output says so and downgrades or blocks according to the routing doctrine.
+
 To make the doctrine always-on, add one line to your project's `CLAUDE.md`:
 
 ```
